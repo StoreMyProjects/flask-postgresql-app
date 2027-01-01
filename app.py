@@ -340,7 +340,7 @@ def bookingdetails():
         except Exception:
             return render_template("bookings.html", msg='No Bookings yet!')
 
-    return render_template("home.html")
+    return redirect(url_for('bookingdetails'))
 
 
 @app.route('/delete_booking', methods=['GET', 'POST'])
