@@ -48,11 +48,6 @@ jobs:
           docker tag $ECR_REPOSITORY:${IMAGE_TAG} \
           ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.$AWS_REGION.amazonaws.com/${ECR_REPOSITORY}:${IMAGE_TAG}
 
-      - name: Push image to ECR
-        run: |
-          docker push \
-          ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.$AWS_REGION.amazonaws.com/${ECR_REPOSITORY}:${IMAGE_TAG}
-
       - name: Run Trivy Scan
         uses: aquasecurity/trivy-action@master
         with:
@@ -61,6 +56,11 @@ jobs:
           exit-code: 1
           severity: HIGH,CRITICAL
           trivyignores: '.trivyignore'
+
+      - name: Push image to ECR
+        run: |
+          docker push \
+          ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.$AWS_REGION.amazonaws.com/${ECR_REPOSITORY}:${IMAGE_TAG}
 
       - name: Checkout GitOps Repository
         uses: actions/checkout@v4
